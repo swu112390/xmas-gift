@@ -128,7 +128,7 @@ textarea.in{min-height:84px;resize:vertical}
 
 <script>
 /* ⚠️ 部署 Apps Script 後，把網頁應用程式網址貼在這裡 */
-const API="";
+const API="https://script.google.com/macros/s/AKfycbzJh16-j0T-2meESJtbcKoj1CrVJuz7rZP1kWXSLzJmHNTAI7nAf_TPgggbPqKZ406y/exec";
 
 const $=s=>document.querySelector(s);
 function h(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(k==="class")e.className=v;else if(k==="value")e.value=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v);}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
