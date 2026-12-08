@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 沒有手作只有交換禮物的聖誕節</title>
+<meta name="description" content="看注音，猜禮物。2026 聖誕交換禮物。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&family=Bodoni+Moda:ital,wght@0,600;1,600&family=Special+Elite&display=swap">
+<style>
+:root{--red:#b5302a;--red2:#8f221d;--cream:#fbf1e0;--paper:#fbf4e6;--ink:#2b1c19;--mute:#7d6b63;--line:#e4d3b6;--green:#1f5a43;--gold:#c99a3c;--tile:#fff0d0;--tileink:#9b2c24;
+--grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='1' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .24 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+--speck:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='11' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 .72 0 0 0 0 .68 0 0 0 .32 0'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>");
+--sk:var(--speck),var(--grain),var(--blot);
+--blot:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='b'><feTurbulence type='fractalNoise' baseFrequency='.006' numOctaves='2' seed='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23b)'/></svg>")}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:"Noto Serif TC","Songti TC",serif;line-height:1.7;-webkit-text-size-adjust:100%;background:#050f09}
+#tree{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;display:block}
+button,input,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{padding:22px 16px 0}
+.env{max-width:580px;margin:0 auto;container-type:inline-size}
+.inn{position:relative;padding:19cqw 0 28.8cqw;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55))}
+.env2{position:absolute;right:-2.5cqw;bottom:-1.5cqw;width:95cqw;height:64cqw;transform:rotate(4.5deg);transform-origin:100% 100%;background:var(--sk),linear-gradient(#5d1514,#4c1010);border-radius:2px;z-index:0}
+.eback{position:absolute;left:0;right:0;top:14cqw;bottom:0;background:var(--sk),linear-gradient(#6d1b1a,#5a1514);border-radius:2px 2px 0 0;z-index:1}
+.flap{position:absolute;left:0;right:0;top:0;height:36cqw;background:var(--sk),linear-gradient(#7a201f,#641817);clip-path:polygon(0 100%,50% 0,100% 100%);z-index:2}
+.paper{position:relative;z-index:3;margin:0 6%;padding:24px 14px 38.6cqw;text-align:center;background:var(--grain),linear-gradient(#f7f0e6,#eee3d3);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.kicker{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.22em;color:var(--red);margin-bottom:8px}
+.ws{display:grid;grid-template-columns:repeat(12,1fr);font-size:clamp(11px,3.3vw,17px);line-height:2;user-select:none}
+.ws span{text-align:center;color:var(--red2);opacity:.6}
+.ws span.hit{color:var(--red);opacity:1;font-weight:900}
+.ws i{border:2px solid var(--red);border-radius:999px;margin:3px -3px;pointer-events:none;z-index:1}
+.ttl{margin:16px 0 6px;color:var(--red);font-weight:900;font-size:clamp(22px,6.2vw,34px);line-height:1.25;letter-spacing:.02em}
+.yr{display:block;font-family:"Bodoni Moda","Noto Serif TC",serif;font-style:italic;font-weight:600;font-size:clamp(52px,15vw,84px);line-height:1}
+.tag{margin:8px auto 0;max-width:27em;font-size:13.5px;color:var(--ink)}
+.pocket{position:absolute;left:0;right:0;bottom:3cqw;height:64.4cqw;z-index:4}
+.pocket>div{position:absolute;inset:0}
+.pw{filter:drop-shadow(0 -3px 4px rgba(0,0,0,.38))}
+.wl,.wr,.fb{position:absolute;inset:0}
+.wl{clip-path:polygon(0 0,0 100%,38% 46%);background:var(--sk),linear-gradient(160deg,#923029,#7b2220)}
+.wr{clip-path:polygon(100% 0,100% 100%,62% 46%);background:var(--sk),linear-gradient(200deg,#923029,#7b2220)}
+.pf{filter:drop-shadow(0 -2px 3px rgba(0,0,0,.4))}
+.fb{clip-path:polygon(0 100%,38% 46%,62% 46%,100% 100%);background:var(--sk),linear-gradient(#9b322e,#842826)}
+.mark{display:flex;align-items:flex-end;justify-content:center;padding-bottom:7%;color:rgba(251,241,224,.55);font-size:10px;letter-spacing:.32em;text-align:center}
+
+.wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.card{background:var(--grain),linear-gradient(#fcf6e9,#f5ebd7);border:1px solid rgba(0,0,0,.08);border-radius:6px;padding:20px 18px;margin:0 0 18px;box-shadow:0 5px 0 rgba(0,0,0,.14),0 12px 24px rgba(0,0,0,.12)}
+.card h2{margin:0 0 4px;font-size:19px}
+.sub{margin:0 0 12px;color:var(--mute);font-size:14px}
+.roster{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:14px}
+.chip.done{background:var(--green);border-color:var(--green);color:#fff}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;background:var(--green);transition:width .4s}
+
+.btn{border:0;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--green);color:#fff;font-size:16px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.red{background:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:8px}
+.who .btn{background:#fffdf9;color:var(--red2);font-size:20px;padding:18px 8px;border:1px solid #d8c9b2;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.who .btn:hover,.who .btn:active{background:var(--red);border-color:var(--red);color:var(--cream)}
+label.f{display:block;font-weight:700;margin:16px 0 4px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+.in{width:100%;border:1px solid var(--line);border-radius:8px;background:#fffdf8;padding:10px 12px;font-size:16px}
+.in.pin{width:9em;letter-spacing:.5em;text-align:center;font-size:22px}
+.in:focus{outline:2px solid var(--gold);outline-offset:1px}
+textarea.in{min-height:84px;resize:vertical}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.tile{width:52px;height:56px;display:grid;place-items:center;background:var(--tile);color:var(--tileink);border:2px solid var(--gold);border-radius:10px;font-size:28px;font-weight:900}
+.tiles.sm .tile{width:34px;height:38px;font-size:19px;border-width:1.5px;border-radius:7px}
+.big .tile{width:64px;height:70px;font-size:36px}
+.pal{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.pal button{width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:#fffdf8;cursor:pointer;font-size:18px;font-weight:500}
+.pal button:active{background:var(--tile)}
+.pal button.wide{width:auto;padding:0 12px;font-size:14px}
+.preview{border:1px dashed var(--gold);border-radius:10px;padding:12px 14px;margin-top:18px;background:#fffaf0}
+.preview b{font-size:13px;color:var(--mute);font-weight:500}
+.warn{color:var(--red);font-size:14px;min-height:1.4em;margin-top:6px}
+.ok{color:var(--green);font-weight:700}
+.quote{border-left:4px solid var(--red);background:#fffaf0;padding:10px 14px;border-radius:0 8px 8px 0;margin:10px 0;font-size:17px;white-space:pre-wrap;overflow-wrap:anywhere}
+.slip{border:2px dashed var(--red);border-radius:8px;padding:16px 16px 12px;margin-top:8px;background:#fffaf0;position:relative}
+.slip .lab{font-family:"Special Elite",monospace;position:absolute;top:-12px;left:14px;background:var(--paper);padding:0 8px;color:var(--red);font-weight:700;font-size:13px;letter-spacing:.1em}
+.pair{border-top:1px solid var(--line);padding:14px 0}
+.pair:first-of-type{border-top:0}
+.pair .who2{font-weight:900;font-size:17px}
+.pair .arrow{color:var(--red);margin:0 6px}
+.ans{display:inline-block;background:var(--green);color:#fff;border-radius:6px;padding:1px 10px;font-weight:700}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font-size:14px;padding:0}
+.note{color:var(--mute);font-size:13px}
+.banner{background:#fde9e6;color:#7a1f18;border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:14px}
+.admin{border:2px dashed var(--gold)}
+.admin .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.askbox{background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:12px}
+.foot{color:var(--cream);opacity:.8;font-size:13px;text-align:center}
+.foot .link{color:var(--cream);opacity:.7;font-size:12px}
+</style>
+</head>
+<body>
+<canvas id="tree" aria-hidden="true"></canvas>
+
+<header class="hero">
+  <div class="env"><div class="inn">
+    <div class="env2" aria-hidden="true"></div>
+    <div class="eback" aria-hidden="true"></div>
+    <div class="flap" aria-hidden="true"></div>
+    <div class="paper">
+      <div class="kicker">SECRET GIFT EXCHANGE · N°2026</div>
+      <div class="ws" id="ws" aria-hidden="true"></div>
+      <h1 class="ttl"><span class="yr">2026</span> 沒有手作<br>只有交換禮物的聖誕節</h1>
+      <p class="tag">看注音，猜禮物。寫下你想要的東西，只留每個字的第一個注音和一句提示，抽到你的人要自己猜、自己買。</p>
+    </div>
+    <div class="pocket" aria-hidden="true">
+      <div class="pw"><div class="wl"></div><div class="wr"></div></div>
+      <div class="pf"><div class="fb"></div></div>
+      <div class="mark">SECRET GIFT EXCHANGE · 2026</div>
+    </div>
+  </div></div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="main" aria-live="polite"><p class="sub">載入中…</p></section>
+  <section class="card admin" id="admin" hidden></section>
+  <p class="foot">你的答案只存在主辦人的試算表裡，別人的畫面看不到。<br>記得你自己設的 4 位數密碼，忘了就找主辦人重設 🔑<br><button class="link" id="adminLink" type="button">主辦人入口</button></p>
+</main>
+
+<script>
+/* ⚠️ 部署 Apps Script 後，把網頁應用程式網址貼在這裡 */
+const API="";
+
+const $=s=>document.querySelector(s);
+function h(tag,props,...kids){const e=document.createElement(tag);if(props)for(const k in props){const v=props[k];if(k==="class")e.className=v;else if(k==="value")e.value=v;else if(k.startsWith("on"))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?"":v);}for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)));}return e;}
+function sanitize(s){return [...String(s||"")].filter(c=>c>="ㄅ"&&c<="ㄩ").join("");}
+function tiles(ini,cls){return h("div",{class:"tiles"+(cls?" "+cls:"")},[...(ini||"")].map(c=>h("span",{class:"tile"},c)));}
+const len=s=>[...String(s||"").replace(/\s/g,"")].length;
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+
+/* ---- hero: a zhuyin word-search, three words circled ---- */
+(function(){
+  const ws=$("#ws"),COLS=12,ROWS=8,Z=[..."ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄞㄟㄠㄡㄢㄣㄤㄥ"];
+  const rnd=mulberry32(2026),cell={};
+  const words=[{w:"ㄕㄥㄉㄢ",r:2,c:3,t:-1.6},{w:"ㄌㄧㄨ",r:4,c:7,t:1.2},{w:"ㄐㄧㄠㄏㄨㄢ",r:7,c:4,t:-1}];
+  words.forEach(o=>[...o.w].forEach((ch,k)=>{cell[o.r+","+(o.c+k)]=ch;}));
+  for(let r=1;r<=ROWS;r++)for(let c=1;c<=COLS;c++){
+    const k=r+","+c,hit=k in cell;
+    ws.append(h("span",{class:hit?"hit":"",style:"grid-row:"+r+";grid-column:"+c},hit?cell[k]:Z[Math.floor(rnd()*Z.length)]));
+  }
+  words.forEach(o=>ws.append(h("i",{style:"grid-row:"+o.r+";grid-column:"+o.c+" / span "+[...o.w].length+";transform:rotate("+o.t+"deg)"})));
+})();
+
+/* ---- background: fir branches with warm fairy lights (drawn once) ---- */
+function drawTree(){
+  const cv=$("#tree");if(!cv||!cv.getContext)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2),W=window.innerWidth,H=Math.min(Math.max(window.innerHeight,(screen&&screen.height)||0),1400);
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+"px";cv.style.height=H+"px";
+  const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);
+  const rnd=mulberry32(1225),R=(a,b)=>a+(b-a)*rnd(),S=Math.max(.75,Math.min(1.35,Math.min(W,H)/720));
+  const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#07170f");bg.addColorStop(1,"#030a06");g.fillStyle=bg;g.fillRect(0,0,W,H);
+  function branch(x,y,a,len,depth,tone){
+    const step=3.3*S;let px=x,py=y;
+    for(let d=0;d<len;d+=step){
+      a+=R(-.035,.035)+(Math.PI/2-a)*.0035;px+=Math.cos(a)*step;py+=Math.sin(a)*step;
+      for(let k=0;k<2;k++){
+        const na=a+(k?1:-1)*R(.5,1.2),nl=R(9,22)*S*(depth?.72:1);
+        g.strokeStyle="hsl("+R(122,160)+" "+R(22,44)+"% "+(tone+R(-3,6))+"%)";g.lineWidth=R(.8,1.5);
+        g.beginPath();g.moveTo(px,py);g.lineTo(px+Math.cos(na)*nl,py+Math.sin(na)*nl);g.stroke();
+      }
+      if(depth<2&&rnd()<(depth?.022:.07))branch(px,py,a+(rnd()<.5?-1:1)*R(.5,.95),(len-d)*R(.25,.5),depth+1,tone);
+    }
+  }
+  const origin=()=>{const e=rnd();
+    if(e<.4)return[-20,R(0,H),R(-.2,.5)];
+    if(e<.8)return[W+20,R(0,H),Math.PI+R(-.5,.2)];
+    return[R(0,W),-20,Math.PI/2+R(-.6,.6)];};
+  [[9,9,.55],[13,11,.5],[17,8,.45]].forEach(([tone,n,l])=>{for(let i=0;i<n;i++){const[x,y,a]=origin();branch(x,y,a,Math.max(W,H)*R(l-.1,l+.25),0,tone);}});
+  g.globalCompositeOperation="source-over";
+  const lights=[];
+  for(let s=0;s<4;s++){
+    const y0=R(.08,.92)*H,sag=R(30,90)*S,ph=R(0,6),amp=R(6,18)*S;
+    g.strokeStyle="rgba(0,0,0,.55)";g.lineWidth=1.1;g.beginPath();
+    const n=Math.ceil(W/(30*S));
+    for(let i=0;i<=n;i++){const t=i/n,x=-10+t*(W+20),y=y0+sag*Math.sin(t*Math.PI)+amp*Math.sin(t*9+ph);
+      i?g.lineTo(x,y):g.moveTo(x,y);if(i>0&&i<n&&rnd()<.9)lights.push([x+R(-4,4),y+R(0,8)*S]);}
+    g.stroke();
+  }
+  g.globalCompositeOperation="lighter";
+  lights.forEach(([x,y])=>{
+    const gl=g.createRadialGradient(x,y,0,x,y,62*S);gl.addColorStop(0,"rgba(255,190,100,.17)");gl.addColorStop(1,"rgba(255,170,80,0)");g.fillStyle=gl;g.beginPath();g.arc(x,y,62*S,0,7);g.fill();
+    const r=R(9,17)*S,rg=g.createRadialGradient(x,y,0,x,y,r);rg.addColorStop(0,"rgba(255,238,196,.95)");rg.addColorStop(.2,"rgba(255,205,130,.6)");rg.addColorStop(1,"rgba(255,170,80,0)");
+    g.fillStyle=rg;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+  });
+  for(let i=0;i<16;i++){const x=R(0,W),y=R(0,H),r=R(20,46)*S,bk=g.createRadialGradient(x,y,0,x,y,r);bk.addColorStop(0,"rgba(255,208,140,.1)");bk.addColorStop(.75,"rgba(255,208,140,.07)");bk.addColorStop(1,"rgba(255,208,140,0)");g.fillStyle=bk;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+  g.globalCompositeOperation="source-over";
+  const vg=g.createRadialGradient(W/2,H/2,Math.min(W,H)*.25,W/2,H/2,Math.max(W,H)*.75);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.6)");g.fillStyle=vg;g.fillRect(0,0,W,H);
+}
+drawTree();
+(function(){let w=window.innerWidth,t;window.addEventListener("resize",()=>{clearTimeout(t);t=setTimeout(()=>{if(window.innerWidth!==w){w=window.innerWidth;drawTree();}},250);});})();
+
+/* ---------------- API ---------------- */
+async function api(body){
+  const res=await fetch(API,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)});
+  if(!res.ok)throw new Error("連線失敗（"+res.status+"）");
+  const j=await res.json();
+  if(!j.ok)throw new Error(j.error||"出錯了");
+  return j.data;
+}
+
+/* ---------------- 狀態 ---------------- */
+let S=null,loadErr="";          // 公開狀態：names, phase, submitted, hasPin, pairs?
+let me=null,pin="",mine=null,slip=null,unlockErr="",busy=false;
+let draft=null,flash="";
+let adminPw="",adminOpen=false,adminAsk=null,adminMsg="";
+try{const v=localStorage.getItem("xmas26-me");if(v!==null)me=Number(v);}catch(e){}
+try{pin=sessionStorage.getItem("xmas26-pin")||"";adminPw=sessionStorage.getItem("xmas26-admin")||"";}catch(e){}
+
+async function refresh(){
+  if(!API){loadErr="網站還沒設定好後端網址（API）。";render();return;}
+  try{
+    S=await api({action:"state"});loadErr="";
+    if(me!==null&&!S.names[me])me=null;
+    if(me!==null&&pin&&!mine&&S.submitted[me]&&(S.phase==="collecting"||S.phase==="claim"))await unlock(pin,true);
+    if(me!==null&&S.phase==="claim"&&pin&&mine&&!slip)await unlock(pin,true);
+  }catch(e){loadErr=e.message;}
+  render();
+  if(adminPw)adminCall("status",true);
+}
+async function unlock(p,silent){
+  busy=true;if(!silent)render();
+  try{const d=await api({action:"mine",who:me,pin:p});pin=p;mine=d.mine;slip=d.slip||null;unlockErr="";draft=null;
+    try{sessionStorage.setItem("xmas26-pin",p);}catch(e){}}
+  catch(e){unlockErr=e.message;pin="";mine=null;slip=null;try{sessionStorage.removeItem("xmas26-pin");}catch(_){}}
+  busy=false;render();
+}
+function logout(){me=null;pin="";mine=null;slip=null;draft=null;flash="";unlockErr="";
+  try{localStorage.removeItem("xmas26-me");sessionStorage.removeItem("xmas26-pin");}catch(e){}render();}
+
+/* ---------------- 畫面 ---------------- */
+function pickWho(){
+  return h("div",null,h("h2",null,"你是誰？"),h("p",{class:"sub"},"點選你的名字開始。"),
+    h("div",{class:"who"},S.names.map((nm,i)=>h("button",{class:"btn",onclick:()=>{me=i;pin="";mine=null;slip=null;draft=null;flash="";unlockErr="";try{localStorage.setItem("xmas26-me",String(i));sessionStorage.removeItem("xmas26-pin");}catch(e){}render();}},nm))));
+}
+function switchLink(){return h("p",{class:"note",style:"margin-top:14px"},"目前身分：",S.names[me]," ",h("button",{class:"link",onclick:logout},"不是你？換人"));}
+function pinInput(){return h("input",{class:"in pin",type:"password",inputmode:"numeric",autocomplete:"off",maxlength:"4",pattern:"[0-9]*",placeholder:"••••"});}
+
+function unlockView(title,sub){
+  const inp=pinInput();
+  const go=()=>{const v=inp.value.trim();if(!/^\d{4}$/.test(v)){unlockErr="請輸入 4 位數字";render();return;}unlock(v);};
+  inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+  const fresh=!S.hasPin[me];
+  const el=h("div",null,h("h2",null,title),h("p",{class:"sub"},fresh?"主辦人幫你重設了密碼，請設定一組新的 4 位數字密碼。":sub),
+    h("label",{class:"f"},fresh?"新的 4 位數密碼":"你的 4 位數密碼"),
+    h("div",{style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap"},inp,h("button",{class:"btn",disabled:busy,onclick:go},busy?"確認中…":"打開")),
+    h("div",{class:"warn"},unlockErr),switchLink());
+  setTimeout(()=>inp.focus(),0);
+  return el;
+}
+
+function formView(){
+  const first=!mine;
+  if(!draft)draft=mine?{...mine}:{answer:"",initials:"",hint:""};
+  const preview=h("div",{class:"preview"}),warn=h("div",{class:"warn"}),status=h("span");
+  const ansIn=h("input",{class:"in",type:"text",maxlength:"30",placeholder:"例：蘋果",value:draft.answer,oninput:e=>{draft.answer=e.target.value;flash="";update();}});
+  const iniIn=h("input",{class:"in",type:"text",maxlength:"30",placeholder:"用下面的按鈕點，或直接打注音",value:draft.initials,onchange:e=>{draft.initials=sanitize(e.target.value);update();}});
+  const hintIn=h("textarea",{class:"in",maxlength:"200",placeholder:"例：紅色的，一天一個，醫生遠離我",oninput:e=>{draft.hint=e.target.value;flash="";update();}},draft.hint);
+  const pinIn=first?pinInput():null;
+  function update(){
+    iniIn.value=draft.initials;
+    preview.replaceChildren(h("b",null,"抽到你的人會看到這樣："),tiles(draft.initials,"big"),
+      h("div",{class:"note"},draft.initials?"共 "+[...draft.initials].length+" 個字":"（還沒填注音）"),
+      h("div",{class:"quote"},draft.hint.trim()||"（還沒填提示）"));
+    const a=len(draft.answer),b=[...draft.initials].length;
+    warn.textContent=(a&&b&&a!==b)?"禮物名稱有 "+a+" 個字，但注音有 "+b+" 個，確定沒漏掉嗎？":"";
+    status.replaceChildren(flash?h("span",{class:"ok"},flash):(mine?h("span",{class:"note"},"你已經交過了，可以隨時修改再儲存。"):""));
+  }
+  const pal=h("div",{class:"pal"},[..."ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ"].map(c=>h("button",{type:"button",onclick:()=>{draft.initials=sanitize(draft.initials+c);flash="";update();}},c)),
+    h("button",{type:"button",class:"wide",onclick:()=>{draft.initials=[...draft.initials].slice(0,-1).join("");update();}},"⌫"),
+    h("button",{type:"button",class:"wide",onclick:()=>{draft.initials="";update();}},"清除"));
+  const saveBtn=h("button",{class:"btn",type:"button",onclick:async()=>{
+    const answer=draft.answer.trim(),initials=sanitize(draft.initials),hint=draft.hint.trim();
+    if(!answer){warn.textContent="請先寫下禮物名稱";return;}
+    if(!initials){warn.textContent="請填每個字的第一個注音";return;}
+    if(!hint){warn.textContent="請寫一句提示，不然別人很難猜";return;}
+    const p=first?pinIn.value.trim():pin;
+    if(!/^\d{4}$/.test(p)){warn.textContent="請設定 4 位數字密碼";return;}
+    saveBtn.disabled=true;saveBtn.textContent="儲存中…";
+    try{
+      await api({action:"save",who:me,pin:p,answer,initials,hint});
+      pin=p;mine={answer,initials,hint};flash="已儲存 ✓";
+      try{sessionStorage.setItem("xmas26-pin",p);}catch(e){}
+      S.submitted[me]=true;S.hasPin[me]=true;
+      render();
+    }catch(e){warn.textContent="儲存失敗："+e.message;saveBtn.disabled=false;saveBtn.textContent="儲存我的禮物謎題";}
+  }},"儲存我的禮物謎題");
+  const box=h("div",null,h("h2",null,S.names[me]+"，寫下你想要的禮物"),
+    h("p",{class:"sub"},"禮物名稱只有你自己看得到，別人只會看到注音和提示。"),
+    h("label",{class:"f"},"禮物名稱 ",h("span",{class:"hint"},"（答案，抽到你的人看不到）")),ansIn,
+    h("label",{class:"f"},"每個字的第一個注音 ",h("span",{class:"hint"},"（蘋果 → ㄆㄍ，不用打聲調）")),iniIn,pal,
+    h("label",{class:"f"},"提示 ",h("span",{class:"hint"},"（一兩句話，不要太直接也不要太難）")),hintIn,
+    first?[h("label",{class:"f"},"設定 4 位數密碼 ",h("span",{class:"hint"},"（之後修改、領禮物單都要用，別讓別人知道）")),pinIn]:null,
+    preview,warn,h("div",{style:"margin-top:8px"},saveBtn," ",status),switchLink());
+  update();return box;
+}
+
+function waitView(){
+  return h("div",null,h("h2",null,"🔒 謎題收齊了"),
+    h("p",{class:"sub"},"主辦人正在準備中，等她通知你「可以來領禮物單了」，再回到這個頁面。"),switchLink());
+}
+function claimView(){
+  return h("div",null,h("h2",null,"🎁 你的禮物單"),
+    h("p",{class:"sub"},"猜猜它是什麼，然後買來當禮物！這是誰的禮物，交換當天才會公布 🤫"),
+    h("div",{class:"slip"},h("span",{class:"lab"},"TO：？？？"),
+      tiles(slip.initials,"big"),
+      h("div",{class:"note"},"共 "+[...slip.initials].length+" 個字"),
+      h("div",{class:"quote"},slip.hint)),
+    switchLink());
+}
+function revealedView(){
+  return h("div",null,h("h2",null,"🎉 揭曉時間！"),h("p",{class:"sub"},"誰抽到誰、謎題與正確答案都在這裡，看看大家猜得準不準。"),
+    S.pairs.map(p=>h("div",{class:"pair"},h("div",{class:"who2"},S.names[p.giver],h("span",{class:"arrow"},"→"),S.names[p.receiver]),
+      tiles(p.initials,"sm"),h("div",{class:"note"},"提示："+p.hint),h("div",null,"答案：",h("span",{class:"ans"},p.answer||"？")))));
+}
+
+function renderMain(){
+  const box=$("#main");
+  if(loadErr&&!S){box.replaceChildren(h("div",{class:"banner"},"連不上資料：",loadErr),h("button",{class:"btn ghost",onclick:refresh},"再試一次"));return;}
+  if(!S){box.replaceChildren(h("p",{class:"sub"},"載入中…"));return;}
+  const p=S.phase,parts=[];
+  if(loadErr)parts.push(h("div",{class:"banner"},loadErr));
+  if(p==="revealed")parts.push(revealedView());
+  else if(me===null)parts.push(pickWho());
+  else if(p==="collecting")parts.push(S.submitted[me]&&!mine?unlockView("🔑 輸入密碼","輸入你第一次交謎題時設的密碼，就能看和修改你的謎題。"):formView());
+  else if(p==="drawn")parts.push(waitView());
+  else if(p==="claim")parts.push(slip?claimView():unlockView("🔑 輸入密碼領禮物單","輸入你交謎題時設的 4 位數密碼，就能看到你抽到的禮物單。"));
+  box.replaceChildren(...parts);
+}
+
+/* ---------------- 主辦人 ---------------- */
+async function adminCall(op,silent,extra){
+  try{S=await api({action:"admin",password:adminPw,op,...(extra||{})});adminMsg="";adminOpen=true;
+    try{sessionStorage.setItem("xmas26-admin",adminPw);}catch(e){}}
+  catch(e){adminMsg=e.message;if(/密碼/.test(e.message)){adminPw="";adminOpen=false;try{sessionStorage.removeItem("xmas26-admin");}catch(_){}}if(silent&&!adminOpen)adminMsg="";}
+  adminAsk=null;render();
+}
+function renderAdmin(){
+  const box=$("#admin");
+  if(!S||(!adminOpen&&!$("#admin").dataset.login)){box.hidden=true;return;}
+  box.hidden=false;
+  if(!adminOpen){
+    const inp=h("input",{class:"in",type:"password",autocomplete:"current-password",placeholder:"主辦人密碼"});
+    const go=()=>{adminPw=inp.value;adminCall("status");};
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+    box.replaceChildren(h("h2",null,"主辦人入口"),h("div",{class:"row"},inp,h("button",{class:"btn",onclick:go},"進入"),
+      h("button",{class:"btn ghost",onclick:()=>{delete box.dataset.login;adminMsg="";render();}},"取消")),h("div",{class:"warn"},adminMsg));
+    return;
+  }
+  const p=S.phase,n=S.submitted.filter(Boolean).length,N=S.names.length;
+  const asks={
+    draw:["確定開始抽籤？抽完大家就不能再改謎題了，不過大家還看不到結果，要等你開放領取。"],
+    open:["開放領取？大家輸入密碼就能看到自己抽到的禮物單。"],
+    close:["收回領取，回到「已抽籤、尚未開放」？"],
+    redraw:["重新抽籤會讓大家的禮物單全部換掉（並回到尚未開放領取），確定嗎？"],
+    reopen:["回到收集階段會清掉目前的抽籤結果，確定嗎？"],
+    reveal:["現在公布？所有人會立刻看到配對和答案。"],
+    unreveal:["撤回公布，回到「開放領取」狀態？"]
+  };
+  const row=h("div",{class:"row"});
+  const mk=(label,key,cls,dis)=>h("button",{class:"btn "+(cls||""),disabled:!!dis,onclick:()=>{adminAsk=key;adminMsg="";render();}},label);
+  if(p==="collecting")row.append(mk("開始抽籤","draw","",n<N));
+  if(p==="drawn")row.append(mk("📬 開放領取","open"),mk("重新抽籤","redraw","ghost"),mk("回到收集階段","reopen","ghost"));
+  if(p==="claim")row.append(mk("🎉 公布結果","reveal","red"),mk("收回領取","close","ghost"),mk("重新抽籤","redraw","ghost"));
+  if(p==="revealed")row.append(mk("撤回公布","unreveal","ghost"));
+  const stage={collecting:"收集謎題中",drawn:"已抽籤，還沒開放領取",claim:"已開放領取，等待交換日",revealed:"已公布"}[p];
+  const kids=[h("h2",null,"主辦人面板"),
+    h("p",{class:"sub"},"目前階段："+stage+"。抽籤由後端隨機決定，面板上不會顯示誰抽到誰，你也可以一起玩。"),
+    h("div",{class:"bar"},h("i",{style:"width:"+(n/N*100)+"%"})),
+    h("div",{class:"roster"},S.names.map((nm,i)=>h("span",{class:"chip"+(S.submitted[i]?" done":"")},S.submitted[i]?"✓":"○",nm))),
+    p==="collecting"?h("p",{class:"note"},"繳交進度 "+n+" / "+N+(n<N?"，交齊才能抽籤。":"，可以抽籤了！")):null,
+    row,
+    h("details",{style:"margin-top:14px"},h("summary",{class:"note",style:"cursor:pointer"},"有人忘記密碼？"),
+      h("p",{class:"note"},"重設後，那個人下次輸入的 4 位數字就會成為新密碼（謎題內容不會被清掉）。"),
+      h("div",{class:"row"},S.names.map((nm,i)=>S.hasPin[i]?h("button",{class:"btn ghost sm",onclick:()=>{if(confirm("重設 "+nm+" 的密碼？"))adminCall("resetpin",false,{who:i});}},"重設 "+nm):null))),
+    h("p",{class:"note"},h("button",{class:"link",onclick:()=>{adminOpen=false;adminPw="";delete $("#admin").dataset.login;try{sessionStorage.removeItem("xmas26-admin");}catch(e){}render();}},"登出主辦人"))];
+  if(adminAsk&&asks[adminAsk])kids.splice(6,0,h("div",{class:"askbox"},h("div",null,asks[adminAsk][0]),
+    h("div",{class:"row"},h("button",{class:"btn red",onclick:()=>adminCall(adminAsk)},"確定"),h("button",{class:"btn ghost",onclick:()=>{adminAsk=null;render();}},"取消"))));
+  if(adminMsg)kids.push(h("div",{class:"warn"},adminMsg));
+  box.replaceChildren(...kids.filter(Boolean));
+}
+$("#adminLink").addEventListener("click",()=>{$("#admin").dataset.login="1";render();$("#admin").scrollIntoView({behavior:"smooth"});});
+
+function render(){renderMain();renderAdmin();}
+render();
+refresh();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")refresh();});
+</script>
+</body>
+</html>
