@@ -21,11 +21,11 @@ button,input,textarea{font:inherit;color:inherit}
 
 .hero{padding:22px 16px 0}
 .env{max-width:580px;margin:0 auto;container-type:inline-size}
-.inn{position:relative;padding:19cqw 0 12cqw;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55))}
-.env2{position:absolute;right:-2.5cqw;bottom:-1.5cqw;width:95cqw;height:64cqw;transform:rotate(4.5deg);transform-origin:100% 100%;background:var(--sk),linear-gradient(#5d1514,#4c1010);border-radius:2px;z-index:0}
-.eback{position:absolute;left:0;right:0;top:14cqw;bottom:0;background:var(--sk),linear-gradient(#6d1b1a,#5a1514);border-radius:2px 2px 0 0;z-index:1}
+.inn{position:relative;padding:19cqw 0 26cqw;filter:drop-shadow(0 16px 20px rgba(0,0,0,.55))}
+.eback{position:absolute;left:0;right:0;top:14cqw;bottom:26cqw;background:var(--sk),linear-gradient(#6d1b1a,#5a1514);z-index:1}
+.flapb{position:absolute;left:0;right:0;bottom:0;height:26.2cqw;background:var(--sk),linear-gradient(#5a1514,#641817);clip-path:polygon(0 0,100% 0,50% 100%);z-index:2}
 .flap{position:absolute;left:0;right:0;top:0;height:36cqw;background:var(--sk),linear-gradient(#7a201f,#641817);clip-path:polygon(0 100%,50% 0,100% 100%);z-index:2}
-.paper{position:relative;z-index:3;margin:0 6%;padding:24px 14px 39cqw;text-align:center;background:var(--grain),linear-gradient(#f7f0e6,#eee3d3);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.paper{position:relative;z-index:3;margin:0 6% 5cqw;padding:24px 14px 26px;text-align:center;background:var(--grain),linear-gradient(#f7f0e6,#eee3d3);box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .kicker{font-family:"Special Elite",monospace;font-size:11px;letter-spacing:.22em;color:var(--red);margin-bottom:8px}
 .ws{display:grid;grid-template-columns:repeat(12,1fr);font-size:clamp(11px,3.3vw,17px);line-height:2;user-select:none}
 .ws span{text-align:center;color:var(--red2);opacity:.6}
@@ -34,15 +34,6 @@ button,input,textarea{font:inherit;color:inherit}
 .ttl{margin:16px 0 6px;color:var(--red);font-weight:900;font-size:clamp(22px,6.2vw,34px);line-height:1.25;letter-spacing:.02em}
 .yr{display:block;font-family:"Bodoni Moda","Noto Serif TC",serif;font-style:italic;font-weight:600;font-size:clamp(52px,15vw,84px);line-height:1}
 .tag{margin:8px auto 0;max-width:27em;font-size:13.5px;color:var(--ink)}
-.pocket{position:absolute;left:0;right:0;bottom:3cqw;height:46cqw;z-index:4}
-.pocket>div{position:absolute;inset:0}
-.pw{filter:drop-shadow(0 -3px 4px rgba(0,0,0,.38))}
-.wl,.wr,.fb{position:absolute;inset:0}
-.wl{clip-path:polygon(0 0,0 100%,52% 60%);background:var(--sk),linear-gradient(160deg,#923029,#7b2220)}
-.wr{clip-path:polygon(100% 0,100% 100%,48% 60%);background:var(--sk),linear-gradient(200deg,#923029,#7b2220)}
-.pf{filter:drop-shadow(0 -2px 3px rgba(0,0,0,.4))}
-.fb{clip-path:polygon(0 100%,50% 30%,100% 100%);background:var(--sk),linear-gradient(#9b322e,#842826)}
-.mark{display:flex;align-items:flex-end;justify-content:center;padding-bottom:6%;color:rgba(251,241,224,.55);font-size:10px;letter-spacing:.32em;text-align:center}
 
 .wrap{max-width:640px;margin:0 auto;padding:18px 16px 40px}
 .card{background:var(--grain),linear-gradient(#fcf6e9,#f5ebd7);border:1px solid rgba(0,0,0,.08);border-radius:6px;padding:20px 18px;margin:0 0 18px;box-shadow:0 5px 0 rgba(0,0,0,.14),0 12px 24px rgba(0,0,0,.12)}
@@ -103,7 +94,6 @@ textarea.in{min-height:84px;resize:vertical}
 
 <header class="hero">
   <div class="env"><div class="inn">
-    <div class="env2" aria-hidden="true"></div>
     <div class="eback" aria-hidden="true"></div>
     <div class="flap" aria-hidden="true"></div>
     <div class="paper">
@@ -112,11 +102,7 @@ textarea.in{min-height:84px;resize:vertical}
       <h1 class="ttl"><span class="yr">2026</span> 沒有手作<br>只有交換禮物的聖誕節</h1>
       <p class="tag">看注音，猜禮物。寫下你想要的東西，只留每個字的第一個注音和一句提示，抽到你的人要自己猜、自己買。</p>
     </div>
-    <div class="pocket" aria-hidden="true">
-      <div class="pw"><div class="wl"></div><div class="wr"></div></div>
-      <div class="pf"><div class="fb"></div></div>
-      <div class="mark">SECRET GIFT EXCHANGE · 2026</div>
-    </div>
+    <div class="flapb" aria-hidden="true"></div>
   </div></div>
 </header>
 
